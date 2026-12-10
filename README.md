@@ -24,6 +24,7 @@ See them moving: **[novitckii.com/resources/animation-skills](https://novitckii.
 | `/low-poly` | **PS1-era low-poly 3D.** Chunky pixels, wobbly vertices, dithering and small yellow captions. The built-in scene: a dog waits on a station platform, a train comes and goes, and he is still there in the snow. | `The dog who waited at the station for 10 years` |
 | `/minecraft` | **A blocky voxel build.** A cottage builds itself block by block on a grassy hill, the chimney slams in and the windows light up. Every texture is drawn in code. | `Build a tiny cottage block by block` |
 | `/zach-3d-films` | **The 3D cartoon explainer.** The same engine as `/zach-d-films`, under the name from the reel. | `Could ancient armour stop an arrow?` |
+| `/zackdfilms` | **A researched YouTube Short on any topic.** Always web-researched, claim-sourced, voiced, captioned, and rendered as a complete vertical video. | `Why is a day on Venus longer than its year?` |
 | `/kurzgesagt` | **Flat-vector space.** Glowing planets with a dark crescent, twinkling stars and bright label tags. The built-in scene stacks every planet, to scale, between Earth and the Moon. | `Do all the planets fit between Earth and the Moon?` |
 | `/dan-koe` | **Black-and-white line art.** One dot grows into a hairline tree that splits in two at every step, and the tips light up. | `One choice, then the next` |
 
@@ -31,7 +32,7 @@ See them moving: **[novitckii.com/resources/animation-styles](https://novitckii.
 
 ## Use in Arena Agent Mode
 
-A rendered sample video is available at [`samples/sample-growth-reel.mp4`](samples/sample-growth-reel.mp4) (with a [preview frame](samples/sample-growth-reel-preview.jpg)).
+Sample videos: [complete researched Venus YouTube Short](samples/venus-day-short.mp4) ([preview](samples/venus-day-short-preview.jpg), [script](samples/venus-day-short.md), [research notes](samples/venus-day-research.md)); plus the [growth-graph renderer smoke test](samples/sample-growth-reel.mp4).
 
 This repository can be used directly in Arena Agent Mode without installing the Claude Code plugin or linking skills into `~/.claude/skills/`. The repository's `AGENTS.md` maps animation requests to the matching skill instructions under `skills/`, and `ARENA.md` documents prerequisites and output handling. Ask for an animation in the task; the agent should read the selected `SKILL.md`, build under an isolated `.work/<task-name>/` directory, and report the MP4 and contact sheet when rendering is available. `zach-3d-films` delegates to `zach-d-films`.
 

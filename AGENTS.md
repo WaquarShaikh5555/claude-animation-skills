@@ -1,6 +1,15 @@
 # Animation skills in Arena Agent Mode
 
-This repository contains eleven animation workflows under `skills/`. When a user asks for an animation, identify the closest matching skill from the catalog below, read that skill's complete `SKILL.md`, and follow its creative direction and build steps. These are repository instructions; do not rely on Claude Code slash-command discovery or `~/.claude/skills` symlinks.
+This repository contains animation workflows under `skills/`. These instructions are the repository's cross-agent contract: read them at the start of every task, regardless of which coding agent or interface opened the checkout. When a user asks for an animation, identify the closest matching skill from the catalog below, read that skill's complete `SKILL.md`, and follow its creative direction and build steps. These are repository instructions; do not rely on Claude Code slash-command discovery or `~/.claude/skills` symlinks.
+
+## Cross-agent working contract
+
+- Start by checking the current branch, working-tree changes, and relevant project instructions. Preserve user changes; do not switch branches. Never overwrite example/source projects to produce an output.
+- For factual or time-sensitive creative work, research with the web tools available in the current agent, prefer primary sources, and keep a claim-to-source trail in the deliverable. The `/zackdfilms` skill specifically requires web research for every factual topic before scripting; if browsing is unavailable, say so and do not present unverified facts as researched.
+- Before invoking setup or adding dependencies, inspect the setup steps, external downloads, disk/network effects, and ask the user when installation or large downloads need approval. Do not expose secrets or include user/private data in network requests.
+- Run the most relevant available tests and inspect generated artifacts. State what was tested, what was blocked, and what remains unverified. Never claim a successful render, upload, deploy, or push without checking the resulting file/status.
+- For generated media, create a real playable file in a stable repository path when requested; present that file directly, and use a GitHub link only after it is actually pushed to the current branch. Keep large outputs out of Git unless requested or covered by the repository's conventions.
+- Summarize changed paths, test results, and exact artifact links at the end. Do not make a commit or push unless requested by the user.
 
 ## Skill catalog
 
@@ -14,6 +23,7 @@ This repository contains eleven animation workflows under `skills/`. When a user
 - `skills/minecraft/SKILL.md` — voxel/block-by-block animation.
 - `skills/stick-figure/SKILL.md` — long-form stick-figure explainer engine.
 - `skills/zach-d-films/SKILL.md` — long-form 3D cartoon explainer engine.
+- `skills/zackdfilms/SKILL.md` — research-first YouTube Shorts workflow; always browse, document sources, and deliver the complete vertical video. Reuses the `zach-d-films` renderer.
 - `skills/zach-3d-films/SKILL.md` — alias; follow `skills/zach-d-films/SKILL.md` (same engine, not an additional renderer).
 
 ## Repository paths and execution

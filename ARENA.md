@@ -12,4 +12,4 @@ The `stick-figure` and `zach-d-films` engines have additional Playwright/Chromiu
 
 Keep specs and generated work under an ignored task folder such as `.work/<task-name>/`. Quick builders produce an MP4 and a `.sheet.jpg` contact sheet; inspect the sheet and confirm output files exist before reporting completion. If setup or rendering is unavailable, report the missing dependency and deliver any completed source/spec without claiming a video was rendered.
 
-`zach-3d-films` is an alternate name for `zach-d-films`, not a separate engine. The traditional `./install.sh` and Claude Code plugin instructions remain available for Claude Code users; they are not needed in Arena Agent Mode.
+`zach-3d-films` is an alternate name for `zach-d-films`, not a separate engine. `/zackdfilms` is the research-first YouTube Short workflow; it must browse and record primary sources before scripting, then produce a voiced, captioned vertical MP4. The researched Venus example is in `samples/venus-day-short.mp4`. The traditional `./install.sh` and Claude Code plugin instructions remain available for Claude Code users; they are not needed in Arena Agent Mode.
