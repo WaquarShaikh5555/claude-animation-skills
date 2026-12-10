@@ -18,9 +18,9 @@ description: Makes a code-animated stick-figure explainer reel (9:16, 30 to 45 s
 A worked example comes with it: `engine/template` is a finished 37 s reel, "What if pirate eye patches had nothing to do with missing eyes?"
 
 ## First use
-This skill's folder is the "Base directory" Claude Code shows when it loads it.
+Set `SKILL_DIR` to this skill's directory in the checked-out repository (for example, `$REPO_ROOT/skills/<skill-name>`). In Arena, resolve `$REPO_ROOT` to the directory containing `AGENTS.md`; do not use a Claude Code base-directory placeholder.
 ```bash
-SKILL_DIR="<base directory of this skill>"
+SKILL_DIR="$REPO_ROOT/skills/stick-figure"
 ENGINE="$SKILL_DIR/engine"
 KIT=$(python3 -c 'import os,sys;print(os.path.realpath(os.path.join(sys.argv[1],"..","..","kit")))' "$SKILL_DIR")
 [ -x "$KIT/.venv/bin/python" ] && [ -d "$KIT/models" ] || bash "$KIT/setup.sh" --voice   # ~1 GB of voice models, once

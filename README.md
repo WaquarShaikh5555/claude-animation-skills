@@ -29,7 +29,15 @@ See them moving: **[novitckii.com/resources/animation-skills](https://novitckii.
 
 See them moving: **[novitckii.com/resources/animation-styles](https://novitckii.com/resources/animation-styles/)**
 
-## Install
+## Use in Arena Agent Mode
+
+A rendered sample video is available at [`samples/sample-growth-reel.mp4`](samples/sample-growth-reel.mp4) (with a [preview frame](samples/sample-growth-reel-preview.jpg)).
+
+This repository can be used directly in Arena Agent Mode without installing the Claude Code plugin or linking skills into `~/.claude/skills/`. The repository's `AGENTS.md` maps animation requests to the matching skill instructions under `skills/`, and `ARENA.md` documents prerequisites and output handling. Ask for an animation in the task; the agent should read the selected `SKILL.md`, build under an isolated `.work/<task-name>/` directory, and report the MP4 and contact sheet when rendering is available. `zach-3d-films` delegates to `zach-d-films`.
+
+Rendering still requires the local tools and downloaded assets described below. In particular, `kit/setup.sh` installs packages and a browser and downloads dependencies; approve it before running in a restricted environment. The voice models are optional and large. If setup or rendering is blocked, the agent should report the missing prerequisite rather than claim a render completed.
+
+## Install for Claude Code
 
 You need macOS or Linux with **ffmpeg**, **Node.js 18+** and **Python 3.9+**.
 

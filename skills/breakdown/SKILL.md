@@ -18,9 +18,9 @@ description: Makes a 3D exploded-view animation for a reel. A phone floats on a 
 ```
 
 ## First use
-This skill's folder is the "Base directory" Claude Code shows when it loads it.
+Set `SKILL_DIR` to this skill's directory in the checked-out repository (for example, `$REPO_ROOT/skills/<skill-name>`). In Arena, resolve `$REPO_ROOT` to the directory containing `AGENTS.md`; do not use a Claude Code base-directory placeholder.
 ```bash
-SKILL_DIR="<base directory of this skill>"
+SKILL_DIR="$REPO_ROOT/skills/breakdown"
 KIT=$(python3 -c 'import os,sys;print(os.path.realpath(os.path.join(sys.argv[1],"..","..","kit")))' "$SKILL_DIR")
 [ -s "$KIT/node_modules/three/build/three.module.js" ] || bash "$KIT/setup.sh"
 ```

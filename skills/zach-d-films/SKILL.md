@@ -18,9 +18,9 @@ description: Makes a 3D cartoon "what if" explainer short (9:16) in the style of
 A worked example comes with it: `engine/` is a finished 29.5 s short, "Could ancient armour stop a bullet?" (9 shots: a gun shot, a slow-motion bullet flattening on a vest, a sword on chain mail, a mace on plate with a red ripple, an archer, an arrow and a scream, a bullet through two stands). It ships without its voiceover, so you bring a voice. Not affiliated with Zack D. Films; "the style" means the format: a question, a misconception, a "But" twist, building examples and a payoff.
 
 ## First use
-This skill's folder is the "Base directory" Claude Code shows when it loads it.
+Set `SKILL_DIR` to this skill's directory in the checked-out repository (for example, `$REPO_ROOT/skills/<skill-name>`). In Arena, resolve `$REPO_ROOT` to the directory containing `AGENTS.md`; do not use a Claude Code base-directory placeholder.
 ```bash
-SKILL_DIR="<base directory of this skill>"
+SKILL_DIR="$REPO_ROOT/skills/zach-d-films"
 KIT=$(python3 -c 'import os,sys;print(os.path.realpath(os.path.join(sys.argv[1],"..","..","kit")))' "$SKILL_DIR")
 [ -d "$KIT/node_modules/playwright" ] || bash "$KIT/setup.sh"
 [ -x "$KIT/.venv/bin/python" ] && [ -d "$KIT/models" ] || bash "$KIT/setup.sh" --voice   # word timings + free voice, ~1 GB once

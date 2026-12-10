@@ -17,9 +17,9 @@ description: Makes a PS1/N64-era low-poly 3D animation for a reel, in the style 
 ```
 
 ## First use
-This skill's folder is the "Base directory" Claude Code shows when it loads it.
+Set `SKILL_DIR` to this skill's directory in the checked-out repository (for example, `$REPO_ROOT/skills/<skill-name>`). In Arena, resolve `$REPO_ROOT` to the directory containing `AGENTS.md`; do not use a Claude Code base-directory placeholder.
 ```bash
-SKILL_DIR="<base directory of this skill>"
+SKILL_DIR="$REPO_ROOT/skills/low-poly"
 KIT=$(python3 -c 'import os,sys;print(os.path.realpath(os.path.join(sys.argv[1],"..","..","kit")))' "$SKILL_DIR")
 [ -s "$KIT/vendor/gsap.min.js" ] && [ -d "$KIT/node_modules/three" ] || bash "$KIT/setup.sh"
 ```

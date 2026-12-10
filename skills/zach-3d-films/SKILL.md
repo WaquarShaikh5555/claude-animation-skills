@@ -7,9 +7,9 @@ description: Makes a 3D cartoon "what if" explainer short (9:16) entirely in cod
 
 This is `/zach-d-films` under another name: the same engine, the same worked example (the armour short, where the arrow hits the plate and his jaw drops) and the same steps.
 
-1. Point at the real skill folder:
+1. Point at the real skill folder (in Arena, `REPO_ROOT` is the repository directory containing `AGENTS.md`):
    ```bash
-   SKILL_DIR=$(python3 -c 'import os,sys;print(os.path.realpath(os.path.join(sys.argv[1],"..","zach-d-films")))' "<base directory of this skill>")
+   SKILL_DIR="$REPO_ROOT/skills/zach-d-films"
    ```
 2. Read `$SKILL_DIR/SKILL.md` and follow it exactly, with that `SKILL_DIR`.
 
