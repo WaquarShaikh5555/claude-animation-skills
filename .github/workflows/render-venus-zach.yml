@@ -1,0 +1,60 @@
+name: Render Venus Short with the Zach Three.js engine
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PROJECT: samples/venus-zach-engine
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out the requested branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: kit/package-lock.json
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Install project packages and Chromium
+        run: |
+          cd kit
+          npm ci --no-audit --no-fund
+          npx playwright install chromium
+          sudo npx playwright install-deps chromium
+      - name: Render and inspect actual Three.js scenes
+        run: |
+          ln -s "$GITHUB_WORKSPACE/kit/node_modules" "$GITHUB_WORKSPACE/$PROJECT/node_modules"
+          cd "$GITHUB_WORKSPACE/$PROJECT"
+          GL=swiftshader node render.mjs stills 1.5,5.5,9.5,13.5,17.5,21,26 .work/stills
+          GL=swiftshader node render.mjs video silent.mp4 30
+          ffmpeg -y -i silent.mp4 -i audio/vo.wav \
+            -f lavfi -i 'sine=frequency=110:sample_rate=44100:duration=28.4' \
+            -filter_complex '[1:a]aformat=sample_rates=44100:channel_layouts=stereo[voice];[2:a]volume=0.035,afade=t=in:st=0:d=2,afade=t=out:st=25:d=3[bed];[voice][bed]amix=inputs=2:duration=first,loudnorm=I=-14:TP=-1.5[a]' \
+            -map 0:v -map '[a]' -vf 'scale=1080:1920:flags=lanczos' \
+            -c:v libx264 -crf 17 -pix_fmt yuv420p -r 30 -c:a aac -b:a 192k \
+            -shortest venus-day-zach.mp4
+          ffmpeg -y -i venus-day-zach.mp4 -vf 'fps=1/4,scale=270:480,tile=7x1' -frames:v 1 venus-day-zach-sheet.jpg
+          ffmpeg -v error -i venus-day-zach.mp4 -f null -
+          ffmpeg -hide_banner -i venus-day-zach.mp4 2>&1 | tee render-media-info.txt
+      - name: Upload rendered Short and stills
+        uses: actions/upload-artifact@v4
+        with:
+          name: venus-day-zach-threejs-short
+          path: |
+            samples/venus-zach-engine/venus-day-zach.mp4
+            samples/venus-zach-engine/venus-day-zach-sheet.jpg
+            samples/venus-zach-engine/.work/stills/*.png
+            samples/venus-zach-engine/render-media-info.txt
+          if-no-files-found: error
+          retention-days: 14

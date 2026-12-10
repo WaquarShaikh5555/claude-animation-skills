@@ -1,6 +1,6 @@
 # Venus Short — actual Zach Three.js engine project
 
-This is the real `skills/zach-d-films/engine` renderer with its `src/shots.js` replaced by seven original Venus explainer shots, source-checked narration in `audio/vo.wav`, and timed on-screen captions. It is not the vector fallback in `../venus-day-short.mp4`; that file is only a research/packaging demo.
+This is the real `skills/zach-d-films/engine` renderer with its `src/shots.js` replaced by seven original Venus explainer shots, source-checked narration in `audio/vo.wav`, and timed on-screen captions. It is not the vector fallback in `../venus-day-short.mp4`; that file is only a research/packaging demo. A manual GitHub Actions render is available via `.github/workflows/render-venus-zach.yml`; dispatch it on this branch and download the `venus-day-zach-threejs-short` artifact. Or render locally in the configured Codespace using the steps below.
 
 ## Render in the configured Codespace
 
