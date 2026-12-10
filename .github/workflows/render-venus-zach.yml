@@ -2,6 +2,12 @@ name: Render Venus Short with the Zach Three.js engine
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - arena/31dc129b-claude-animation-skills
+    paths:
+      - .github/workflows/render-venus-zach.yml
+      - samples/venus-zach-engine/**
 
 permissions:
   contents: read
