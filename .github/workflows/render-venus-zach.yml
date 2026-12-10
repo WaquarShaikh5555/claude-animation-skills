@@ -10,7 +10,7 @@ on:
       - samples/venus-zach-engine/**
 
 permissions:
-  contents: read
+  contents: write
 
 env:
   PROJECT: samples/venus-zach-engine
@@ -53,6 +53,15 @@ jobs:
           ffmpeg -y -i venus-day-zach.mp4 -vf 'fps=1/4,scale=270:480,tile=7x1' -frames:v 1 venus-day-zach-sheet.jpg
           ffmpeg -v error -i venus-day-zach.mp4 -f null -
           ffmpeg -hide_banner -i venus-day-zach.mp4 2>&1 | tee render-media-info.txt
+      - name: Store the real-engine render on the branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$PROJECT/venus-day-zach.mp4" "$PROJECT/venus-day-zach-sheet.jpg"
+          if ! git diff --cached --quiet; then
+            git commit -m "Add rendered Venus Three.js Short"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi
       - name: Upload rendered Short and stills
         uses: actions/upload-artifact@v4
         with:
