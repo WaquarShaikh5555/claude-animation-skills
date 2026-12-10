@@ -29,6 +29,8 @@ KIT="$REPO_ROOT/kit"
 
 Read `skills/zach-d-films/SKILL.md` completely. It documents the 3D scene API, render commands, captions, sound, and quality checks. Use a fresh task project copied from `skills/zach-d-films/engine`; do not overwrite the source example. The new `/zackdfilms` workflow adds required topic research and claim tracking to that renderer's full workflow. If dependencies or a usable browser/GPU are absent, do not imply the normal engine rendered successfully.
 
-## Reference example in this repository
+## Research-pipeline demo (not an engine demo)
 
-`samples/venus-day-short.md` is the researched sample script; `samples/venus-day-research.md` is the source trail; `samples/venus-day-short.mp4` is its finished render. The topic is that Venus's sidereal rotation period (about 243 Earth days) exceeds its orbital period (about 225 Earth days), while a solar day is about 117 Earth days and the Sun rises in the west. Keep these distinct definitions precise.
+`samples/venus-day-short.md` is the researched script; `samples/venus-day-research.md` is the source trail; `samples/venus-day-short.mp4` is a voiceover-and-captioned vector fallback. It was created because this Agent Mode sandbox could not start the repository's Chromium/Three.js renderer. **It does not demonstrate the visual capability of `skills/zach-d-films/engine` and must not be presented as a render from that engine.** For an actual Zack-style output, run the copied Three.js project using the established engine steps above in an environment with its dependencies.
+
+The topic is Venus's sidereal rotation period (about 243 Earth days), which exceeds its orbital period (about 225 Earth days), while a solar day is about 117 Earth days and the Sun rises in the west. Keep these definitions precise.

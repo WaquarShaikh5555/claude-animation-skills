@@ -32,7 +32,7 @@ See them moving: **[novitckii.com/resources/animation-styles](https://novitckii.
 
 ## Use in Arena Agent Mode
 
-Sample videos: [complete researched Venus YouTube Short](samples/venus-day-short.mp4) ([preview](samples/venus-day-short-preview.jpg), [script](samples/venus-day-short.md), [research notes](samples/venus-day-research.md)); plus the [growth-graph renderer smoke test](samples/sample-growth-reel.mp4).
+Sample videos: [Venus research-pipeline fallback Short](samples/venus-day-short.mp4) ([preview](samples/venus-day-short-preview.jpg), [script](samples/venus-day-short.md), [research notes](samples/venus-day-research.md)). This is a vector fallback, **not** a render from the Three.js Zach engine. The [growth-graph smoke test](samples/sample-growth-reel.mp4) is also a fallback, not an engine render.
 
 This repository can be used directly in Arena Agent Mode without installing the Claude Code plugin or linking skills into `~/.claude/skills/`. The repository's `AGENTS.md` maps animation requests to the matching skill instructions under `skills/`, and `ARENA.md` documents prerequisites and output handling. Ask for an animation in the task; the agent should read the selected `SKILL.md`, build under an isolated `.work/<task-name>/` directory, and report the MP4 and contact sheet when rendering is available. `zach-3d-films` delegates to `zach-d-films`.
 
